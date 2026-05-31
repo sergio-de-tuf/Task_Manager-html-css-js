@@ -1,0 +1,157 @@
+:root {
+    --font-base: 'Work Sans', sans-serif;
+    --font-title: 'Nunito Sans', sans-serif;
+    --gradient: linear-gradient(300deg,
+            #69851b 0%,
+            #440404 100%);
+    --bg: #03350b;
+    --white: #fff;
+    --shadow-color: rgba(0, 0, 0, .25);
+    --li-bg: #25795f;
+    --red: #c21010;
+    --gold: #c5961e;
+    --done-bg: #607d8b;
+}
+
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-base);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    background: var(--gradient);
+}
+
+.box {
+    position: relative;
+    width: min(420px, 90vw);
+    height: auto;
+    min-height: 500px;
+    padding: 30px 50px;
+    border-radius: 2rem;
+    background: var(--bg);
+    box-shadow: 25px 25px 75px var(--shadow-color), 19px 10px 70px var(--shadow-color),
+        inset 5px 5px 10px rgba(0, 0, 0, .5), inset 5px 5px 20px rgba(255, 255, 255, .2),
+        inset -5px -5px 15px rgba(0, 0, 0, .75);
+}
+
+.title {
+    width: 100%;
+    font-weight: 600;
+    text-align: center;
+    color: var(--white);
+    font-size: 2.2rem;
+    margin-bottom: .7rem;
+    text-shadow: 1px 2px 4px var(--gold);
+    font-family: var(--font-title);
+}
+
+.input-box {
+    position: relative;
+    width: 100%;
+    border: none;
+    outline: none;
+    padding: 15px 20px;
+    border-radius: 1.5rem;
+    font-size: 1rem;
+    box-shadow: 5px 5px 7px var(--shadow-color), inset 2px 2px 5px rgba(0, 0, 0, .5), inset -3px -3px 5px rgba(0, 0, 0, .5);
+}
+
+.list {
+    position: relative;
+    margin-top: 20px;
+    max-height: 350px;
+    overflow-y: auto;
+    padding-right: 10px;
+}
+
+::-webkit-scrollbar-track {
+    box-shadow: inset 0px 0px 15px rgba(0, 0, 0, .5);
+}
+
+::-webkit-scrollbar {
+    width: 5px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--white);
+}
+
+.box li {
+    position: relative;
+    display: flex;
+    align-items: center;
+    margin: 15px 0;
+    padding: 10px 10px 10px 50px;
+    width: calc(100% - 40px);
+    min-height: 50px;
+    border-radius: 1.5rem;
+    color: var(--white);
+    background: var(--li-bg);
+    box-shadow: 5px 5px 7px var(--shadow-color), inset 2px 2px 5px rgba(0, 0, 0, .5), inset -3px -3px 5px rgba(0, 0, 0, .5);
+    cursor: pointer;
+    word-break: break-word;
+    white-space: normal;
+    overflow-wrap: break-word;
+}
+
+.box li.note {
+    background: var(--done-bg);
+}
+
+.box li.note::after {
+    content: '';
+    position: absolute;
+    width: 12px;
+    height: 6px;
+    left: 15px;
+    border-left: 2px solid var(--white);
+    border-bottom: 2px solid var(--white);
+    transform: rotate(-45deg);
+}
+
+.box li::before {
+    content: '';
+    position: absolute;
+    left: 8px;
+    width: 30px;
+    height: 30px;
+    background: var(--gold);
+    border-radius: 50%;
+}
+
+.box li i {
+    position: absolute;
+    width: 30px;
+    height: 30px;
+    background: var(--red);
+    right: -40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 5px 5px 7px var(--shadow-color), inset 2px 2px 5px rgba(255, 255, 255, .25), inset -3px -3px 5px rgba(0, 0, 0, .5);
+}
+
+.box li i::before,
+.box li i::after {
+    content: '';
+    position: absolute;
+    width: 15px;
+    height: 2px;
+    background: var(--white);
+}
+
+.box li i::before {
+    transform: rotate(45deg);
+}
+
+.box li i::after {
+    transform: rotate(-45deg);
+}
